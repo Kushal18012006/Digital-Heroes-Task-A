@@ -1367,8 +1367,11 @@ button {
   color: var(--color-text);
 }
 
-.mobile-nav .btn {
-  margin-top: var(--space-4);
+.mobile-nav .mobile-nav-cta {
+  margin-bottom: var(--space-4);
+  margin-top: 0;
+  padding: 0.875rem 2rem;
+  font-size: var(--text-base);
 }
 
 .mobile-nav-list {
@@ -1490,7 +1493,9 @@ button {
 
   /* Header */
   .nav-list,
-  .header-cta {
+  .btn--header,
+  .header-cta,
+  #header-cta {
     display: none;
   }
 

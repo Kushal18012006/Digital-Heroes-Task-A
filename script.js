@@ -77,7 +77,7 @@
 
   var navToggle = qs('#nav-toggle');
   var mobileNav = qs('#mobile-nav');
-  var mobileNavLinks = qsa('.nav-link', mobileNav);
+  var mobileNavLinks = qsa('.nav-link, .btn', mobileNav);
   var body = document.body;
 
   function openMobileNav() {
@@ -87,9 +87,9 @@
     mobileNav.classList.add('is-open');
     body.classList.add('nav-is-open');
 
-    // Trap focus inside mobile nav
-    var firstLink = qs('.nav-link', mobileNav);
-    if (firstLink) firstLink.focus();
+    // Focus first actionable element in mobile nav
+    var firstFocusable = qs('.mobile-nav-cta, .nav-link', mobileNav);
+    if (firstFocusable) firstFocusable.focus();
   }
 
   function closeMobileNav() {
