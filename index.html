@@ -8,10 +8,18 @@
 
   <title>NorthPeak Digital — Web Design &amp; Development Agency</title>
 
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- DNS prefetch + preconnect for Google Fonts (non-blocking) -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload hero image (LCP resource — must load first) -->
+  <link rel="preload" as="image" href="assets/hero-illustration.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Google Fonts: load asynchronously to eliminate render-blocking -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
 
   <!-- Favicon (inline SVG as data URI) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E3A8A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='central' fill='white' font-family='Inter,sans-serif' font-weight='700' font-size='16'%3EN%3C/text%3E%3C/svg%3E">
@@ -107,13 +115,17 @@
           </div>
 
           <div class="hero-image">
-            <img
-              src="assets/hero-illustration.png"
-              alt="Minimal laptop mockup displaying a modern, professionally designed website homepage"
-              width="600"
-              height="450"
-              fetchpriority="high"
-            >
+            <picture>
+              <source srcset="assets/hero-illustration.webp" type="image/webp">
+              <img
+                src="assets/hero-illustration.png"
+                alt="Minimal laptop mockup displaying a modern, professionally designed website homepage"
+                width="600"
+                height="450"
+                fetchpriority="high"
+                decoding="sync"
+              >
+            </picture>
           </div>
         </div>
 
@@ -322,7 +334,10 @@
             </div>
             <p class="testimonial-text">"We needed a full site rebuild and they turned it around in five weeks. Our bounce rate dropped by about a third, and honestly the whole process was smoother than I expected. They just got it done."</p>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/testimonial-sarah.png" alt="" width="44" height="44" loading="lazy">
+              <picture>
+                <source srcset="assets/testimonial-sarah.webp" type="image/webp">
+                <img class="testimonial-avatar" src="assets/testimonial-sarah.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+              </picture>
               <div>
                 <cite class="testimonial-name">Sarah Chen</cite>
                 <p class="testimonial-role">Head of Marketing, Vellum Analytics</p>
@@ -341,7 +356,10 @@
             </div>
             <p class="testimonial-text">"I've worked with agencies who deliver a Figma file and call it done. These guys actually tested how the forms behaved on old Android phones. That kind of attention to detail is rare — it genuinely felt like they cared."</p>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/testimonial-james.png" alt="" width="44" height="44" loading="lazy">
+              <picture>
+                <source srcset="assets/testimonial-james.webp" type="image/webp">
+                <img class="testimonial-avatar" src="assets/testimonial-james.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+              </picture>
               <div>
                 <cite class="testimonial-name">James Whitfield</cite>
                 <p class="testimonial-role">CTO, Ridgeline Software</p>
@@ -360,7 +378,10 @@
             </div>
             <p class="testimonial-text">"After two disappointing agency experiences, I was sceptical. But the brand work alone justified the cost — our sales deck, website, and social all finally look like they belong to the same company."</p>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/testimonial-rachel.png" alt="" width="44" height="44" loading="lazy">
+              <picture>
+                <source srcset="assets/testimonial-rachel.webp" type="image/webp">
+                <img class="testimonial-avatar" src="assets/testimonial-rachel.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+              </picture>
               <div>
                 <cite class="testimonial-name">Rachel Osei</cite>
                 <p class="testimonial-role">Founder, Canopy Health</p>
@@ -780,6 +801,6 @@
     Message sent successfully. We'll be in touch soon.
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

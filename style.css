@@ -15,7 +15,7 @@
   --color-bg: #FFFFFF;
   --color-bg-alt: #F8FAFC;
   --color-text: #111827;
-  --color-text-muted: #6B7280;
+  --color-text-muted: #596070;
   --color-border: #E5E7EB;
   --color-accent-light: #DBEAFE;
   --color-accent-dark: #1D4ED8;
@@ -212,10 +212,14 @@ button {
 
 .section {
   padding-block: var(--space-11);
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
 }
 
 .section--alt {
   background-color: var(--color-bg-alt);
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
 }
 
 /* Scroll reveal */
@@ -475,6 +479,9 @@ button {
   padding-top: calc(var(--header-height) + var(--space-10));
   padding-bottom: var(--space-10);
   background-color: var(--color-bg);
+  /* Hero is above fold — override content-visibility to always render */
+  content-visibility: visible;
+  contain-intrinsic-size: none;
 }
 
 .hero-grid {
@@ -554,6 +561,7 @@ button {
   max-width: 600px;
   border-radius: var(--radius-lg);
   filter: drop-shadow(0 16px 32px rgba(30, 58, 138, 0.08));
+  will-change: auto;
 }
 
 /* Trust indicators */
@@ -594,6 +602,8 @@ button {
   padding-block: var(--space-8);
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-bg);
+  content-visibility: visible;
+  contain-intrinsic-size: none;
 }
 
 .logo-strip-title {
